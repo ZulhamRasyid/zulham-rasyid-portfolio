@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Zulham Rasyid — PM Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;
+  --bg2:#111319;
+  --bg3:#1a1d26;
+  --bg4:#22263100;
+  --border:#252830;
+  --border2:#303440;
+  --t1:#f0f1f5;
+  --t2:#8b909e;
+  --t3:#555b6b;
+  --accent:#6366f1;
+  --accent2:#818cf8;
+  --radius:8px;
+  --radius2:12px;
+  --sidebar:240px;
+  --asana:#f06a6a;
+  --monday:#ff7a00;
+  --trello:#579dff;
+  --jira:#0052cc;
+  --clickup:#7c6af7;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;background:var(--bg);color:var(--t1);font-family:var(--font);font-size:14px;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--font)}
+
+/* ─── LAYOUT ─────────────────────────────── */
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* ─── SIDEBAR ─────────────────────────────── */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sb-top{padding:20px 16px 0}
+.sb-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#818cf8);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.5px;margin-bottom:10px}
+.sb-name{font-size:13px;font-weight:600;color:var(--t1);line-height:1.3}
+.sb-role{font-size:11px;color:var(--t2);line-height:1.5;margin-top:2px}
+.sb-divider{height:1px;background:var(--border);margin:16px 0}
+.sb-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:0 16px;margin-bottom:6px}
+.tool-nav{display:flex;flex-direction:column;gap:2px;padding:0 8px}
+.tool-btn{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius);border:none;background:transparent;color:var(--t2);font-size:13px;font-weight:500;width:100%;text-align:left;transition:all .15s;cursor:pointer}
+.tool-btn:hover{background:var(--bg3);color:var(--t1)}
+.tool-btn.active{background:var(--bg3);color:var(--t1)}
+.tool-btn.active .tool-dot{opacity:1}
+.tool-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;opacity:.4;transition:opacity .15s}
+.tool-icon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;letter-spacing:-0.5px}
+.sb-footer{margin-top:auto;padding:16px;border-top:1px solid var(--border)}
+.sb-contact{font-size:11px;color:var(--t3);line-height:1.8}
+.sb-contact span{display:block}
+.overview-btn{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius);border:none;background:transparent;color:var(--t2);font-size:13px;font-weight:500;width:100%;text-align:left;transition:all .15s;cursor:pointer;margin:0 8px 2px;width:calc(100% - 16px)}
+.overview-btn:hover{background:var(--bg3);color:var(--t1)}
+.overview-btn.active{background:var(--bg3);color:var(--t1)}
+
+/* ─── MAIN CONTENT ─────────────────────────────── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.panel{position:absolute;inset:0;overflow-y:auto;display:none;flex-direction:column}
+.panel.active{display:flex}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-track{background:transparent}
+.panel::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── OVERVIEW ─────────────────────────────── */
+.overview-panel{padding:32px 36px}
+.ov-hero{margin-bottom:32px}
+.ov-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.2);border-radius:20px;padding:4px 12px;margin-bottom:16px}
+.ov-title{font-size:28px;font-weight:700;color:var(--t1);line-height:1.2;margin-bottom:8px}
+.ov-sub{font-size:14px;color:var(--t2);line-height:1.6;max-width:600px}
+.ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.ov-stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:18px 20px}
+.ov-stat-n{font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.ov-stat-l{font-size:12px;color:var(--t2)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.proj-card.asana::before{background:var(--asana)}
+.proj-card.monday::before{background:var(--monday)}
+.proj-card.trello::before{background:var(--trello)}
+.proj-card.jira::before{background:var(--jira)}
+.proj-card.clickup::before{background:var(--clickup)}
+.proj-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.pc-tool{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.pc-title{font-size:14px;font-weight:600;color:var(--t1);line-height:1.4;margin-bottom:6px}
+.pc-client{font-size:12px;color:var(--t2);margin-bottom:14px}
+.pc-meta{display:flex;gap:12px}
+.pc-meta-item{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px}
+.pc-open{font-size:11px;font-weight:600;color:var(--accent2);margin-top:14px;display:flex;align-items:center;gap:4px}
+
+/* ─── TOOL PANEL HEADER ─────────────────────────── */
+.tool-header{padding:20px 28px 0;flex-shrink:0}
+.th-breadcrumb{font-size:11px;color:var(--t3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.th-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.th-meta{flex:1}
+.th-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.th-title{font-size:18px;font-weight:700;color:var(--t1);line-height:1.3;margin-bottom:4px}
+.th-client{font-size:13px;color:var(--t2)}
+.th-stats{display:flex;gap:24px;flex-wrap:wrap}
+.th-stat{text-align:center}
+.th-stat-n{font-size:18px;font-weight:700;color:var(--t1)}
+.th-stat-l{font-size:11px;color:var(--t3);margin-top:2px}
+.tool-view-tabs{display:flex;gap:2px;padding:0 28px;margin-bottom:0;border-bottom:1px solid var(--border);flex-shrink:0}
+.tvt{padding:10px 14px;font-size:12px;font-weight:500;color:var(--t3);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tvt:hover{color:var(--t2)}
+.tvt.active{color:var(--t1);border-bottom-color:var(--accent)}
+.board-area{flex:1;overflow:hidden;min-height:0}
+
+/* ─── ASANA BOARD ─────────────────────────────── */
+.asana-board{background:#ffffff;height:100%;overflow-y:auto;color:#1e1f21}
+.asana-board::-webkit-scrollbar{width:6px}
+.asana-board::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+.asana-toolbar{display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid #e8e8e8;background:#fff;position:sticky;top:0;z-index:5}
+.asana-tb-btn{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:6px;border:1px solid #e0e0e0;background:#fff;font-size:12px;color:#555;cursor:pointer;font-family:var(--font);font-weight:500}
+.asana-tb-btn:hover{background:#f5f5f5}
+.asana-tb-sep{width:1px;height:20px;background:#e0e0e0;margin:0 4px}
+.asana-col-header{display:grid;grid-template-columns:28px 1fr 120px 100px 90px 80px;gap:0;padding:8px 20px;border-bottom:1px solid #e8e8e8;background:#fafafa;font-size:11px;font-weight:600;color:#888;letter-spacing:.03em;text-transform:uppercase;position:sticky;top:49px;z-index:4}
+.asana-section{border-bottom:1px solid #f0f0f0}
+.asana-sec-header{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;background:#fff;position:sticky;z-index:3}
+.asana-sec-expand{font-size:10px;color:#888;transition:transform .15s;display:inline-block}
+.asana-sec-name{font-size:13px;font-weight:600;color:#1e1f21;flex:1}
+.asana-sec-count{font-size:11px;color:#aaa;background:#f0f0f0;padding:2px 7px;border-radius:10px}
+.asana-sec-color{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.asana-task-row{display:grid;grid-template-columns:28px 1fr 120px 100px 90px 80px;gap:0;padding:0 20px;min-height:40px;align-items:center;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .1s}
+.asana-task-row:hover{background:#fafafa}
+.asana-check{width:18px;height:18px;border-radius:50%;border:2px solid #d4d4d4;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .15s}
+.asana-check.done{background:var(--asana);border-color:var(--asana)}
+.asana-check.done::after{content:'✓';font-size:9px;color:#fff;font-weight:700}
+.asana-check.inprog{border-color:var(--monday);border-style:dashed}
+.asana-task-name{font-size:13px;color:#1e1f21;padding:0 8px;line-height:1.4}
+.asana-task-name.done-text{color:#aaa;text-decoration:line-through}
+.asana-assignee{display:flex;align-items:center;gap:6px}
+.a-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.a-name{font-size:11px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.asana-due{font-size:12px;color:#666;display:flex;align-items:center;gap:4px}
+.asana-due.overdue{color:#e65c5c}
+.asana-due.soon{color:#e08c00}
+.asana-priority{display:flex;align-items:center;gap:4px}
+.prio-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.prio-label{font-size:11px;color:#666}
+.asana-tags{display:flex;gap:4px;flex-wrap:wrap}
+.a-tag{font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px}
+
+/* ─── MONDAY BOARD ─────────────────────────────── */
+.monday-board{background:#1e1f21;height:100%;overflow-y:auto;color:#d0d1d6}
+.monday-board::-webkit-scrollbar{width:6px}
+.monday-board::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+.monday-toolbar{display:flex;align-items:center;gap:8px;padding:12px 20px;background:#1e1f21;border-bottom:1px solid #2e2f33;position:sticky;top:0;z-index:5}
+.mon-tb-btn{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:6px;border:1px solid #3a3b3f;background:transparent;font-size:12px;color:#aaa;cursor:pointer;font-family:var(--font);font-weight:500}
+.mon-tb-btn:hover{background:#2a2b2f}
+.monday-col-header{display:grid;grid-template-columns:1fr 110px 110px 100px 90px 80px;gap:0;padding:0 20px;border-bottom:1px solid #2e2f33;background:#1e1f21;position:sticky;top:49px;z-index:4}
+.mon-ch{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px;border-right:1px solid #2e2f33}
+.mon-ch:last-child{border-right:none}
+.monday-group{border-bottom:1px solid #2a2b2f;margin-bottom:2px}
+.mon-group-header{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;background:#1e1f21}
+.mon-gh-bar{width:4px;height:16px;border-radius:2px;flex-shrink:0}
+.mon-gh-name{font-size:13px;font-weight:600;color:#d0d1d6}
+.mon-gh-count{font-size:11px;color:#555;background:#2a2b2f;padding:2px 7px;border-radius:10px}
+.mon-task-row{display:grid;grid-template-columns:1fr 110px 110px 100px 90px 80px;gap:0;padding:0 20px;min-height:40px;align-items:center;border-bottom:1px solid #2a2b2f;cursor:pointer;transition:background .1s}
+.mon-task-row:hover{background:#252628}
+.mon-cell{padding:0 8px;border-right:1px solid #2a2b2f;font-size:13px;color:#d0d1d6;display:flex;align-items:center;min-height:40px}
+.mon-cell:last-child{border-right:none}
+.mon-task-name{font-size:13px;color:#d0d1d6;padding:0 4px;font-weight:500;line-height:1.4}
+.mon-status-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px;white-space:nowrap}
+.mon-done{background:#00b884;color:#fff}
+.mon-prog{background:#fdab3d;color:#333}
+.mon-stuck{background:#e2445c;color:#fff}
+.mon-todo{background:#c4c4c4;color:#333}
+.mon-review{background:#a25ddc;color:#fff}
+.mon-info{background:#579bfc;color:#fff}
+.mon-progress-bar{width:100%;height:6px;background:#2e2f33;border-radius:3px;overflow:hidden;margin-top:2px}
+.mon-progress-fill{height:100%;border-radius:3px;transition:width .3s}
+
+/* ─── TRELLO BOARD ─────────────────────────────── */
+.trello-board{background:#1d2125;height:100%;overflow-x:auto;overflow-y:hidden;display:flex;gap:12px;padding:16px;align-items:flex-start}
+.trello-board::-webkit-scrollbar{height:8px}
+.trello-board::-webkit-scrollbar-track{background:rgba(0,0,0,.1)}
+.trello-board::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.trello-list{width:272px;min-width:272px;background:#101204;border-radius:12px;display:flex;flex-direction:column;max-height:calc(100% - 0px)}
+.trello-list-header{padding:12px 12px 8px;display:flex;align-items:center;justify-content:space-between}
+.tl-name{font-size:14px;font-weight:600;color:#b6c2cf;line-height:1.2}
+.tl-count{font-size:12px;color:#596772;background:#1d2125;padding:2px 7px;border-radius:8px}
+.trello-cards{padding:4px 8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1}
+.trello-cards::-webkit-scrollbar{width:4px}
+.trello-cards::-webkit-scrollbar-thumb{background:#2d3540;border-radius:2px}
+.trello-card{background:#22272b;border-radius:8px;padding:10px;cursor:pointer;transition:all .15s;border:1px solid transparent}
+.trello-card:hover{background:#282e33;border-color:#3d4b54}
+.tc-labels{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tc-label{height:8px;border-radius:4px;font-size:0}
+.tc-title{font-size:13px;font-weight:500;color:#b6c2cf;line-height:1.5;margin-bottom:8px}
+.tc-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tc-badges{display:flex;align-items:center;gap:6px}
+.tc-badge{display:flex;align-items:center;gap:3px;font-size:11px;color:#8c9bab}
+.tc-badge svg{width:12px;height:12px;fill:currentColor}
+.tc-members{display:flex;gap:4px;margin-left:auto}
+.tc-member{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.tc-checklist{width:100%;height:3px;background:#333c42;border-radius:2px;margin-top:6px;overflow:hidden}
+.tc-cl-fill{height:100%;border-radius:2px;transition:width .3s}
+.trello-add-card{padding:8px;margin:4px 8px 8px}
+.tac-btn{display:flex;align-items:center;gap:6px;width:100%;padding:8px;border-radius:6px;border:none;background:transparent;color:#8c9bab;font-size:13px;cursor:pointer;transition:background .15s}
+.tac-btn:hover{background:#2d3540;color:#b6c2cf}
+
+/* ─── JIRA BOARD ─────────────────────────────── */
+.jira-board{background:#f4f5f7;height:100%;overflow-y:auto;color:#172b4d}
+.jira-board::-webkit-scrollbar{width:6px}
+.jira-board::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.jira-sprint-header{background:#fff;border-bottom:1px solid #dfe1e6;padding:12px 20px;position:sticky;top:0;z-index:5}
+.jira-sh-top{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.jira-sh-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0052cc;background:#deebff;padding:3px 8px;border-radius:3px}
+.jira-sh-name{font-size:14px;font-weight:600;color:#172b4d}
+.jira-sh-dates{font-size:12px;color:#6b778c}
+.jira-sh-stats{display:flex;gap:16px}
+.jira-sh-stat{font-size:12px;color:#6b778c;display:flex;align-items:center;gap:4px}
+.jira-sh-stat strong{color:#172b4d}
+.jira-epics{display:flex;gap:8px;padding:10px 20px;background:#fafbfc;border-bottom:1px solid #dfe1e6;flex-wrap:wrap;position:sticky;top:73px;z-index:4}
+.jira-epic{font-size:11px;font-weight:600;padding:4px 10px;border-radius:3px;cursor:pointer;transition:opacity .15s}
+.jira-epic:hover{opacity:.8}
+.jira-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;min-height:calc(100% - 120px);align-items:start}
+.jira-col{padding:12px 10px;border-right:1px solid #dfe1e6}
+.jira-col:last-child{border-right:none}
+.jira-col-header{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b778c;padding:0 4px 10px;display:flex;align-items:center;justify-content:space-between}
+.jira-col-count{background:#dfe1e6;color:#6b778c;font-size:10px;padding:1px 6px;border-radius:10px}
+.jira-issue{background:#fff;border-radius:4px;padding:10px 12px;margin-bottom:8px;cursor:pointer;border:1px solid #dfe1e6;transition:all .15s;box-shadow:0 1px 2px rgba(9,30,66,.08)}
+.jira-issue:hover{border-color:#0052cc;box-shadow:0 2px 8px rgba(9,30,66,.15)}
+.ji-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ji-title{font-size:13px;font-weight:500;color:#172b4d;line-height:1.4;flex:1}
+.ji-assignee{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.ji-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ji-left{display:flex;align-items:center;gap:6px}
+.ji-id{font-size:10px;font-weight:600;color:#0052cc;font-family:var(--mono)}
+.ji-type{width:14px;height:14px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0}
+.ji-epic{font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px}
+.ji-right{display:flex;align-items:center;gap:6px}
+.ji-prio{width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.ji-points{width:20px;height:20px;border-radius:50%;border:2px solid #dfe1e6;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b778c}
+.ji-points.estimated{border-color:#0052cc;color:#0052cc}
+
+/* ─── CLICKUP BOARD ─────────────────────────────── */
+.clickup-shell{display:flex;height:100%;background:#16161d}
+.clickup-spaces{width:220px;min-width:220px;background:#0f0f14;border-right:1px solid #252530;padding:12px 8px;overflow-y:auto}
+.cu-spaces-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;padding:0 8px;margin-bottom:8px}
+.cu-space{padding:8px 10px;border-radius:6px;cursor:pointer;margin-bottom:2px;transition:background .1s}
+.cu-space:hover{background:#1e1e28}
+.cu-space.active{background:#1e1e28}
+.cu-space-name{font-size:12px;font-weight:600;color:#aab0be;margin-bottom:4px}
+.cu-space-meta{font-size:11px;color:#555;display:flex;gap:8px}
+.cu-space-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.cu-list{background:#16161d;flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.cu-list::-webkit-scrollbar{width:6px}
+.cu-list::-webkit-scrollbar-thumb{background:#2a2a35;border-radius:3px}
+.cu-toolbar{padding:12px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #252530;background:#16161d;position:sticky;top:0;z-index:5}
+.cu-space-header{font-size:14px;font-weight:600;color:#d4d8e4}
+.cu-tb-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid #2e2e3a;background:transparent;font-size:12px;color:#777;cursor:pointer;font-family:var(--font);font-weight:500}
+.cu-tb-btn:hover{background:#1e1e28}
+.cu-col-header{display:grid;grid-template-columns:20px 90px 1fr 110px 100px 80px 100px;gap:0;padding:0 20px;border-bottom:1px solid #252530;background:#0f0f14;position:sticky;top:49px;z-index:4}
+.cu-ch{font-size:10px;font-weight:600;color:#444;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-right:1px solid #252530}
+.cu-ch:last-child{border-right:none}
+.cu-group{border-bottom:1px solid #252530;margin-bottom:4px}
+.cu-group-header{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;background:#0f0f14}
+.cu-gh-bar{width:4px;height:16px;border-radius:2px;flex-shrink:0}
+.cu-gh-name{font-size:12px;font-weight:600;color:#aab0be}
+.cu-gh-count{font-size:10px;color:#444;background:#1e1e28;padding:2px 6px;border-radius:8px}
+.cu-task-row{display:grid;grid-template-columns:20px 90px 1fr 110px 100px 80px 100px;gap:0;padding:0 20px;min-height:40px;align-items:center;border-bottom:1px solid #252530;cursor:pointer;transition:background .1s}
+.cu-task-row:hover{background:#1e1e28}
+.cu-cell{padding:0 6px;border-right:1px solid #252530;font-size:12px;color:#aab0be;display:flex;align-items:center;min-height:40px}
+.cu-cell:last-child{border-right:none}
+.cu-prio-flag{width:10px;height:12px;border-radius:1px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.cu-status-pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;white-space:nowrap;letter-spacing:.03em}
+.cu-time{font-size:11px;color:#666;font-family:var(--mono)}
+.cu-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:3px;white-space:nowrap}
+
+/* ─── DETAIL PANEL ─────────────────────────────── */
+.detail-panel{position:fixed;top:0;right:0;bottom:0;width:420px;background:var(--bg2);border-left:1px solid var(--border);z-index:100;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column}
+.detail-panel.open{transform:translateX(0)}
+.detail-panel::-webkit-scrollbar{width:4px}
+.detail-panel::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.dp-header{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg2);z-index:2}
+.dp-close{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--t2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.dp-close:hover{background:var(--bg3);color:var(--t1)}
+.dp-tool-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px;display:inline-block}
+.dp-title{font-size:16px;font-weight:600;color:var(--t1);line-height:1.4}
+.dp-body{padding:20px;flex:1}
+.dp-section{margin-bottom:20px}
+.dp-sec-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.dp-field{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.dp-field-label{font-size:12px;color:var(--t3);width:80px;flex-shrink:0;padding-top:2px}
+.dp-field-value{font-size:12px;color:var(--t1);flex:1;line-height:1.5}
+.dp-desc{font-size:13px;color:var(--t2);line-height:1.7;background:var(--bg3);border-radius:var(--radius);padding:12px 14px}
+.dp-checklist{display:flex;flex-direction:column;gap:6px}
+.dp-cl-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--t2);padding:6px 8px;border-radius:var(--radius);background:var(--bg3);line-height:1.4}
+.dp-cl-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px}
+.dp-cl-check.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.dp-comment{display:flex;gap:10px;margin-bottom:12px}
+.dp-c-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.dp-c-body{flex:1}
+.dp-c-header{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dp-c-name{font-size:12px;font-weight:600;color:var(--t1)}
+.dp-c-time{font-size:11px;color:var(--t3)}
+.dp-c-text{font-size:12px;color:var(--t2);line-height:1.6;background:var(--bg3);border-radius:0 8px 8px 8px;padding:8px 12px}
+.dp-activity{font-size:12px;color:var(--t3);display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;padding:6px 8px;border-radius:var(--radius);background:var(--bg3);line-height:1.5}
+
+/* ─── OVERLAY ─────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.active{opacity:1;pointer-events:all}
+
+/* ─── SCROLLBARS ─────────────────────────────── */
+.cu-list::-webkit-scrollbar{width:6px}
+.main::-webkit-scrollbar{width:6px}
+
+/* ─── UTILS ─────────────────────────────── */
+.badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
+.b-complete{background:#e6f4ea;color:#137333}
+.b-inprog{background:#fff3e0;color:#e65100}
+.b-todo{background:#e8f0fe;color:#1a73e8}
+.b-review{background:#f3e5f5;color:#7b1fa2}
+.b-high{background:#fce8e6;color:#c5221f}
+.b-med{background:#fff3e0;color:#e65100}
+.b-low{background:#e8f0fe;color:#1a73e8}
+.flex{display:flex;align-items:center;gap:8px}
+.ml-auto{margin-left:auto}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ─── TAG COLORS ─────────────────────────────── */
+.tag-purple{background:#ede7f6;color:#6a1b9a}
+.tag-blue{background:#e3f2fd;color:#1565c0}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+.tag-red{background:#fce4ec;color:#c62828}
+.tag-gray{background:#f0f0f0;color:#555}
+.tag-teal{background:#e0f7fa;color:#006064}
+.tag-pink{background:#fce4ec;color:#c62828}
+
+/* ─── TOOLTIP-STYLE HOVER NAME ─────────────────── */
+.av-wrap{position:relative;display:inline-flex}
+.av-wrap:hover .av-tip{opacity:1;transform:translateY(0);pointer-events:none}
+.av-tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%) translateY(4px);background:#1e1e2e;color:#f0f0f0;font-size:10px;font-weight:500;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transition:all .15s;pointer-events:none;z-index:20;border:1px solid #2e2e3e}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sb-top">
+      <div class="sb-avatar">MZR</div>
+      <div class="sb-name">Muhammad Zulham Rasyid</div>
+      <div class="sb-role">Business Consultant · Project Manager<br>Risk Management · Digital Marketing</div>
+      <div class="sb-divider"></div>
+      <div class="sb-label">Portfolio</div>
+    </div>
+    <div style="padding:0 8px 4px">
+      <button class="overview-btn active" id="btn-overview" onclick="showPanel('overview')">
+        <span style="font-size:14px">⊞</span>
+        <span>All Projects</span>
+      </button>
+    </div>
+    <div class="sb-label" style="margin-top:8px">PM Tools</div>
+    <div class="tool-nav">
+      <button class="tool-btn" id="btn-asana" onclick="showPanel('asana')">
+        <div class="tool-icon" style="background:#f06a6a20;color:var(--asana)">A</div>
+        <span>Asana</span>
+        <div class="tool-dot" style="background:var(--asana);margin-left:auto"></div>
+      </button>
+      <button class="tool-btn" id="btn-monday" onclick="showPanel('monday')">
+        <div class="tool-icon" style="background:#ff7a0020;color:var(--monday)">M</div>
+        <span>Monday.com</span>
+        <div class="tool-dot" style="background:var(--monday);margin-left:auto"></div>
+      </button>
+      <button class="tool-btn" id="btn-trello" onclick="showPanel('trello')">
+        <div class="tool-icon" style="background:#579dff20;color:var(--trello)">T</div>
+        <span>Trello</span>
+        <div class="tool-dot" style="background:var(--trello);margin-left:auto"></div>
+      </button>
+      <button class="tool-btn" id="btn-jira" onclick="showPanel('jira')">
+        <div class="tool-icon" style="background:#0052cc20;color:var(--jira)">J</div>
+        <span>Jira</span>
+        <div class="tool-dot" style="background:var(--jira);margin-left:auto"></div>
+      </button>
+      <button class="tool-btn" id="btn-clickup" onclick="showPanel('clickup')">
+        <div class="tool-icon" style="background:#7c6af720;color:var(--clickup)">C</div>
+        <span>ClickUp</span>
+        <div class="tool-dot" style="background:var(--clickup);margin-left:auto"></div>
+      </button>
+    </div>
+    <div class="sb-footer">
+      <div class="sb-contact">
+        <span style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px;display:block">Contact</span>
+        <span>rasyidzlhm@gmail.com</span>
+        <span>+62 813 2756 9853</span>
+        <span>Tangerang, Banten, Indonesia</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main" id="main-content">
+
+    <!-- OVERVIEW -->
+    <div class="panel active" id="panel-overview">
+      <div class="overview-panel">
+        <div class="ov-hero">
+          <div class="ov-badge">Project Management Portfolio · 2017–2024</div>
+          <h1 class="ov-title">9 Years of Consulting, Risk<br>Management & Digital Growth</h1>
+          <p class="ov-sub">Five end-to-end projects spanning ESG risk, F&B operations, brand strategy, digital marketing, and business continuity — each managed across a different industry-standard PM platform.</p>
+        </div>
+        <div class="ov-stats">
+          <div class="ov-stat"><div class="ov-stat-n">5</div><div class="ov-stat-l">Projects</div></div>
+          <div class="ov-stat"><div class="ov-stat-n">5</div><div class="ov-stat-l">PM Tools</div></div>
+          <div class="ov-stat"><div class="ov-stat-n">120+</div><div class="ov-stat-l">Tasks Tracked</div></div>
+          <div class="ov-stat"><div class="ov-stat-n">9yr</div><div class="ov-stat-l">Experience</div></div>
+        </div>
+        <div class="ov-grid" id="ov-grid"></div>
+      </div>
+    </div>
+
+    <!-- ASANA PANEL -->
+    <div class="panel" id="panel-asana"></div>
+    <!-- MONDAY PANEL -->
+    <div class="panel" id="panel-monday"></div>
+    <!-- TRELLO PANEL -->
+    <div class="panel" id="panel-trello"></div>
+    <!-- JIRA PANEL -->
+    <div class="panel" id="panel-jira"></div>
+    <!-- CLICKUP PANEL -->
+    <div class="panel" id="panel-clickup"></div>
+
+  </div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="overlay" id="overlay" onclick="closeDetail()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div id="detail-content"></div>
+</div>
+
+<script>
+/* ──────────────────────────────────────────
+   DATA
+   ────────────────────────────────────────── */
+const PROJECTS = {
+  asana:{
+    id:'asana',color:'var(--asana)',colorHex:'#f06a6a',
+    name:'ESG Risk Assessment & Integrated Risk Management Program',
+    client:'PT Nusantara Energi Prima — Energy & Natural Resources',
+    year:'2023',duration:'6 months',team:'7 members',deliverables:'11 documents',scope:'Enterprise Risk + ESG',
+    sections:[
+      {name:'Initiation & Discovery',color:'#7c6af7',tasks:[
+        {id:'NRP-001',title:'Kick-off meeting & stakeholder alignment workshop',status:'done',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jan 12, 2023',tags:['Milestone','All Teams'],
+         desc:'Facilitate the project kick-off session with all 7 team members and key client stakeholders. Define project charter, communication protocols, and RACI matrix. Ensure alignment on ESG scope and regulatory expectations.',
+         subtasks:[{t:'Prepare kick-off deck',d:true},{t:'Send meeting invites to 20 stakeholders',d:true},{t:'Define project charter',d:true},{t:'Finalize RACI matrix',d:true}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'2h ago',m:'Kick-off went well. Director of Risk confirmed full support. RACI signed off.'},
+                   {a:{i:'RD',c:'#0ea5e9',n:'Risk Director'},t:'1d ago',m:'Please also align with the Sustainability team — they have ongoing GRI reporting that may overlap.'}]},
+        {id:'NRP-002',title:'Document collection — SOPs, org charts, financial reports (FY2021–22)',status:'done',priority:'medium',assignee:{i:'RA',c:'#10b981',n:'Risk Analyst'},due:'Jan 18, 2023',tags:['Discovery'],
+         desc:'Gather all existing documentation across 5 business units: SOPs, org charts, financial reports (3 years), previous risk assessments, and incident logs. Organize into a shared drive with version control.',
+         subtasks:[{t:'Request document list from each BU head',d:true},{t:'Set up ShareDrive folder structure',d:true},{t:'Collect and verify completeness',d:true},{t:'Flag gaps for follow-up',d:true}],
+         comments:[{a:{i:'RA',c:'#10b981',n:'Risk Analyst'},t:'3d ago',m:'Treasury and IT BU are missing incident logs from 2021. Following up.'}]},
+        {id:'NRP-003',title:'Risk universe mapping — 60+ risk items across 5 business units',status:'done',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jan 28, 2023',tags:['Risk','Critical Path'],
+         desc:'Map and catalogue a comprehensive risk universe by interviewing BU heads and reviewing collected documents. Classify risks into: Strategic, Operational, Financial, Compliance, and ESG categories.',
+         subtasks:[{t:'Interview each of 5 BU heads',d:true},{t:'Draft risk taxonomy',d:true},{t:'Classify 60+ risks by category',d:true},{t:'Validate with client Risk Director',d:true}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'1w ago',m:'Identified 67 risks. ESG has the most gaps — specifically on Social and Governance dimensions. Setting up a focused session.'}]},
+        {id:'NRP-004',title:'Structured interviews — 12 sessions with department heads (FGD format)',status:'done',priority:'medium',assignee:{i:'CT',c:'#f59e0b',n:'Consultant Team'},due:'Feb 8, 2023',tags:['Discovery','Qualitative'],
+         desc:'Conduct 12 structured FGD-style interviews with department heads across all BUs. Use standardized interview guide to ensure consistency. Record findings in the risk discovery template.',
+         subtasks:[{t:'Prepare interview guide (15 questions)',d:true},{t:'Schedule all 12 sessions',d:true},{t:'Conduct interviews',d:true},{t:'Transcribe and code findings',d:true}],
+         comments:[{a:{i:'CT',c:'#f59e0b',n:'Consultant Team'},t:'2w ago',m:'Interview with IT Head flagged a critical gap: no DR plan for core banking system. Escalated to risk register.'}]},
+        {id:'NRP-005',title:'Risk discovery report — current state findings & gap analysis',status:'done',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Feb 14, 2023',tags:['Deliverable','Milestone'],
+         desc:'Consolidate all discovery findings into a 28-page risk discovery report. Include: current state risk posture, maturity assessment vs industry benchmark, top 20 priority risks, and recommended next steps.',
+         subtasks:[{t:'Compile findings from all sources',d:true},{t:'Draft report structure',d:true},{t:'Write executive summary',d:true},{t:'Client review and sign-off',d:true}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'3w ago',m:'Report approved. Client confirmed: moving to RCSA design phase. Budget for full ESG framework also confirmed.'}]}
+      ]},
+      {name:'RCSA Design',color:'#f06a6a',tasks:[
+        {id:'NRP-010',title:'RCSA methodology design — 5×5 heat map, scoring matrix, templates',status:'done',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Feb 22, 2023',tags:['Framework','Critical'],
+         desc:'Design the Risk & Control Self-Assessment methodology. Develop the 5×5 likelihood/impact heat map, risk scoring rubric, control effectiveness rating scale, and residual risk calculation formula. Validate against OJK and Basel III standards.',
+         subtasks:[{t:'Research RCSA best practices (OJK, COSO)',d:true},{t:'Draft scoring methodology',d:true},{t:'Build Excel templates',d:true},{t:'Internal QA review',d:true},{t:'Client methodology sign-off',d:true}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'1mo ago',m:'Methodology approved. Client specifically requested we add an ESG-adjusted risk weighting — building that into the heat map.'}]},
+        {id:'NRP-011',title:'Risk register build — inherent risk, controls, residual risk per BU',status:'done',priority:'high',assignee:{i:'RA',c:'#10b981',n:'Risk Analyst'},due:'Mar 8, 2023',tags:['Risk Register'],
+         desc:'Build the master risk register in SmartSheet covering all 67 identified risks. For each risk: document inherent risk score, existing controls (design & operating effectiveness), and calculate residual risk score.',
+         subtasks:[{t:'Set up SmartSheet register template',d:true},{t:'Populate inherent risk scores',d:true},{t:'Document existing controls per risk',d:true},{t:'Calculate residual risk scores',d:true}],
+         comments:[{a:{i:'RA',c:'#10b981',n:'Risk Analyst'},t:'3w ago',m:'Register complete. 18 risks rated High residual — need management action plans.'}]},
+        {id:'NRP-012',title:'Control effectiveness testing — sample 30 key controls (design + OE)',status:'done',priority:'medium',assignee:{i:'IA',c:'#8b5cf6',n:'Internal Audit'},due:'Mar 18, 2023',tags:['Controls','Testing'],
+         desc:'Test 30 key controls across all BUs for both design effectiveness and operating effectiveness. Use COSO-aligned testing methodology. Document test results and exception findings.',
+         subtasks:[{t:'Select 30 key controls for testing',d:true},{t:'Test design effectiveness',d:true},{t:'Test operating effectiveness (sampling)',d:true},{t:'Document exceptions and gaps',d:true}],
+         comments:[{a:{i:'IA',c:'#8b5cf6',n:'Internal Audit'},t:'1mo ago',m:'7 controls failed OE testing. Detailed in exceptions report — primarily IT access controls and segregation of duties.'}]},
+        {id:'NRP-013',title:'Materiality assessment workshop — prioritize top 15 ESG risks (Board-level)',status:'inprog',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Mar 25, 2023',tags:['ESG','Critical','Milestone'],
+         desc:'Facilitate a half-day materiality assessment workshop with 20+ participants including Board members, management, and external stakeholders. Use double-materiality matrix to prioritize top 15 material ESG risks. Align with GRI Standards.',
+         subtasks:[{t:'Prepare workshop materials and survey',d:true},{t:'Send pre-workshop survey to participants',d:true},{t:'Facilitate 4-hour workshop session',d:false},{t:'Compile materiality matrix',d:false},{t:'Present to Board for sign-off',d:false}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'5d ago',m:'Pre-workshop survey sent to 24 participants. 19 responses received. Climate risk, water management, and board diversity emerged as top 3.'}]},
+        {id:'NRP-014',title:'Risk appetite statement & tolerance thresholds by risk category',status:'inprog',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Apr 2, 2023',tags:['Governance'],
+         desc:'Develop a formal risk appetite statement aligned to company strategy. Define risk tolerance thresholds for each of the 5 risk categories. Must be approved by Board of Directors.',
+         subtasks:[{t:'Draft risk appetite framework',d:true},{t:'Define thresholds per category',d:false},{t:'CFO and CRO review',d:false},{t:'Board approval',d:false}],
+         comments:[{a:{i:'ZR',c:'#6366f1',n:'Zulham'},t:'1w ago',m:'Draft appetite statement shared with CFO. Two categories (ESG and Operational) still need threshold calibration.'}]},
+        {id:'NRP-015',title:'RCSA framework sign-off — present to Risk Committee',status:'todo',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Apr 8, 2023',tags:['Milestone'],
+         desc:'Present the complete RCSA framework to the Risk Committee. Obtain formal sign-off to proceed to the ESG Framework & BCP development phase.',
+         subtasks:[{t:'Prepare Risk Committee presentation',d:false},{t:'Conduct dry-run with client',d:false},{t:'Present to Risk Committee',d:false},{t:'Obtain signed approval',d:false}],
+         comments:[]}
+      ]},
+      {name:'ESG Framework & BCP',color:'#10b981',tasks:[
+        {id:'NRP-020',title:'ESG risk mapping — GRI Standards 300 (Environmental) & 400 (Social)',status:'inprog',priority:'high',assignee:{i:'EA',c:'#0ea5e9',n:'ESG Analyst'},due:'Apr 20, 2023',tags:['ESG','GRI'],
+         desc:'Map the top 15 material ESG risks to GRI Standards 300 and 400 topics. Identify disclosure requirements, existing data availability, and gaps. Recommend a phased disclosure roadmap.',
+         subtasks:[{t:'Map risks to GRI 300 environmental topics',d:true},{t:'Map risks to GRI 400 social topics',d:false},{t:'Identify data gaps',d:false},{t:'Draft disclosure roadmap',d:false}],
+         comments:[]},
+        {id:'NRP-021',title:'ESG KPI Dashboard — 20 leading & lagging indicators (Looker Studio)',status:'todo',priority:'medium',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'May 5, 2023',tags:['KPI','Dashboard'],
+         desc:'Design and build a 20-indicator ESG KPI Dashboard in Looker Studio. Covers: carbon emissions (scope 1&2), water usage, waste diversion rate, gender diversity, employee turnover, training hours, board independence, and 12 more.',
+         subtasks:[{t:'Define 20 KPIs with owner and data source',d:false},{t:'Build data connections in Google Sheets',d:false},{t:'Design dashboard in Looker Studio',d:false},{t:'UAT with client team',d:false}],
+         comments:[]},
+        {id:'NRP-022',title:'BCP Playbooks — 5 crisis scenarios (flood, supply chain, cyber, fire, regulatory)',status:'todo',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'May 20, 2023',tags:['BCP','Critical'],
+         desc:'Develop individual BCP playbooks for 5 priority crisis scenarios. Each playbook: trigger criteria, immediate response steps, escalation tree, recovery actions, communication templates, and lessons learned log.',
+         subtasks:[{t:'Develop playbook template',d:false},{t:'Write flood scenario playbook',d:false},{t:'Write cyber attack playbook',d:false},{t:'Write supply chain disruption playbook',d:false},{t:'Write fire/facility scenario',d:false},{t:'Write regulatory action scenario',d:false}],
+         comments:[]},
+        {id:'NRP-023',title:'BCP tabletop simulation — senior management (25 participants, full-day)',status:'todo',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'May 28, 2023',tags:['BCP','Test'],
+         desc:'Facilitate a full-day tabletop simulation exercise using the cyber attack scenario. 25 participants including C-suite, IT, Operations, and Compliance. Document gaps and assign remediation owners.',
+         subtasks:[{t:'Develop simulation script and injects',d:false},{t:'Brief facilitator team',d:false},{t:'Conduct simulation',d:false},{t:'Write exercise report and gap list',d:false}],
+         comments:[]}
+      ]},
+      {name:'Reporting & Handover',color:'#6366f1',tasks:[
+        {id:'NRP-030',title:'ESG Risk Disclosure Report — OJK POJK 51/2017 compliance (60 pages)',status:'todo',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jun 10, 2023',tags:['Deliverable','Critical'],
+         desc:'Draft the full ESG Risk Disclosure Report. 60 pages covering: company overview, governance structure, materiality assessment results, ESG KPIs, risk register summary, management actions, and forward-looking targets. Must be OJK POJK 51/2017 compliant.',
+         subtasks:[{t:'Draft executive summary',d:false},{t:'Write governance chapter',d:false},{t:'Write environmental chapter',d:false},{t:'Write social chapter',d:false},{t:'Write risk & opportunity chapter',d:false},{t:'Client review and final edit',d:false}],
+         comments:[]},
+        {id:'NRP-031',title:'Board presentation — integrated risk findings (90-min session)',status:'todo',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jun 18, 2023',tags:['Milestone'],
+         desc:'Present the complete engagement output to the Board of Directors in a 90-minute session. Cover: risk posture vs baseline, ESG maturity progress, top residual risks, BCP status, and recommended 12-month roadmap.',
+         subtasks:[{t:'Build board presentation deck (45 slides)',d:false},{t:'Rehearsal with client management',d:false},{t:'Board presentation',d:false}],
+         comments:[]},
+        {id:'NRP-032',title:'Knowledge transfer — 2-day capability building for 10 internal risk staff',status:'todo',priority:'medium',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jun 24, 2023',tags:['Training'],
+         desc:'Deliver a 2-day capability building programme for 10 internal risk management staff. Modules: RCSA methodology, risk register maintenance, ESG monitoring, BCP playbook execution, and dashboard interpretation.',
+         subtasks:[{t:'Develop training materials for 4 modules',d:false},{t:'Deliver Day 1 (RCSA + Risk Register)',d:false},{t:'Deliver Day 2 (ESG + BCP + Dashboard)',d:false},{t:'Assessment and sign-off',d:false}],
+         comments:[]},
+        {id:'NRP-033',title:'Final handover — complete documentation package & project closure',status:'todo',priority:'medium',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jun 30, 2023',tags:['Milestone','Deliverable'],
+         desc:'Package all deliverables into a structured handover folder: all frameworks, registers, playbooks, dashboards, training materials, and the final engagement report. Obtain client sign-off on all outputs.',
+         subtasks:[{t:'Compile all deliverables',d:false},{t:'Final QA check',d:false},{t:'Client sign-off',d:false},{t:'Archive project files',d:false}],
+         comments:[]}
+      ]}
+    ]
+  },
+
+  monday:{
+    id:'monday',color:'var(--monday)',colorHex:'#ff7a00',
+    name:'Multi-Branch F&B Operations Transformation & Revenue Recovery',
+    client:'Tentang Kita Coffee Shop',
+    year:'2020',duration:'4 months',team:'6 members',deliverables:'8 outputs',scope:'Operations + Revenue Recovery',
+    groups:[
+      {name:'Business Diagnostic',color:'#00b884',tasks:[
+        {id:'AR-001',name:'Revenue & P&L analysis — all 5 branches, 18-month trend',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'done',due:'Sep 8, 2022',priority:'high',progress:100,tags:['Finance']},
+        {id:'AR-002',name:'Mystery shopper audit — 3 visits per branch, 15 criteria',owner:{i:'JC',c:'#10b981',n:'Junior Consultant'},status:'done',due:'Sep 10, 2022',priority:'medium',progress:100,tags:['CX']},
+        {id:'AR-003',name:'Staff surveys — morale, workload, training gaps (n=34)',owner:{i:'HL',c:'#f59e0b',n:'HR Lead'},status:'done',due:'Sep 12, 2022',priority:'medium',progress:100,tags:['HR']},
+        {id:'AR-004',name:'Diagnostic synthesis — root cause analysis + prioritisation matrix',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'done',due:'Sep 18, 2022',priority:'high',progress:100,tags:['Milestone','Deliverable']},
+        {id:'AR-005',name:'Competitor benchmarking — 8 cafés in same catchment area',owner:{i:'JC',c:'#10b981',n:'Junior Consultant'},status:'done',due:'Sep 14, 2022',priority:'low',progress:100,tags:['Research']}
+      ]},
+      {name:'SOP Development',color:'#579bfc',tasks:[
+        {id:'AR-010',name:'SOP — Customer service & service flow (open/peak/close)',owner:{i:'OL',c:'#8b5cf6',n:'Ops Lead'},status:'done',due:'Sep 28, 2022',priority:'high',progress:100,tags:['Service']},
+        {id:'AR-011',name:'SOP — Inventory & COGS control (order, receive, waste track)',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'done',due:'Oct 3, 2022',priority:'high',progress:100,tags:['Inventory']},
+        {id:'AR-012',name:'SOP — Staff onboarding & training pathway (4-week programme)',owner:{i:'HL',c:'#f59e0b',n:'HR Lead'},status:'done',due:'Oct 5, 2022',priority:'medium',progress:100,tags:['HR']},
+        {id:'AR-013',name:'SOP — Daily cash-up & weekly financial reporting per branch',owner:{i:'FL',c:'#0ea5e9',n:'Finance Lead'},status:'inprog',due:'Oct 10, 2022',priority:'medium',progress:65,tags:['Finance']},
+        {id:'AR-014',name:'SOP — Quality control & product consistency (espresso calibration)',owner:{i:'HB',c:'#ec4899',n:'Head Barista'},status:'inprog',due:'Oct 12, 2022',priority:'medium',progress:50,tags:['QC']},
+        {id:'AR-015',name:'SOP Master Library — compile, version-control, distribute all branches',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Oct 18, 2022',priority:'high',progress:20,tags:['Deliverable','Milestone']}
+      ]},
+      {name:'KPI System',color:'#fdab3d',tasks:[
+        {id:'AR-020',name:'KPI framework — 15 branch KPIs across revenue, ops, service, staff',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'inprog',due:'Oct 15, 2022',priority:'high',progress:70,tags:['KPI']},
+        {id:'AR-021',name:'Branch reporting dashboard — weekly cadence, Looker Studio',owner:{i:'DA',c:'#10b981',n:'Data Analyst'},status:'inprog',due:'Oct 20, 2022',priority:'medium',progress:45,tags:['Dashboard']},
+        {id:'AR-022',name:'Branch manager training — KPI reporting, 1-day per location (5 sessions)',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Oct 28, 2022',priority:'medium',progress:0,tags:['Training']},
+        {id:'AR-023',name:'4-week KPI monitoring pilot — weekly Monday.com check-in reviews',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Nov 18, 2022',priority:'medium',progress:0,tags:['Monitoring']}
+      ]},
+      {name:'Revenue Recovery — 90 Days',color:'#e2445c',tasks:[
+        {id:'AR-030',name:'Menu rationalisation — remove low-margin SKUs, redesign for profitability',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Nov 5, 2022',priority:'high',progress:0,tags:['Revenue']},
+        {id:'AR-031',name:'Local marketing activation — Instagram campaign + loyalty card',owner:{i:'ML',c:'#ec4899',n:'Marketing Lead'},status:'todo',due:'Nov 10, 2022',priority:'medium',progress:0,tags:['Marketing']},
+        {id:'AR-032',name:'Corporate B2B sales — pitch 10 nearby offices for catering (3 contracts/branch)',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Nov 20, 2022',priority:'medium',progress:0,tags:['Sales']},
+        {id:'AR-033',name:'Supplier renegotiation — 3 contracts, target 12% COGS reduction',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Nov 15, 2022',priority:'high',progress:0,tags:['Finance']},
+        {id:'AR-034',name:'90-day revenue recovery review — P&L comparison vs baseline (impact report)',owner:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},status:'todo',due:'Dec 10, 2022',priority:'high',progress:0,tags:['Milestone','Deliverable']}
+      ]}
+    ]
+  },
+
+  trello:{
+    id:'trello',color:'var(--trello)',colorHex:'#579dff',
+    name:'Coffee Shop Brand Repositioning & New Market Entry Strategy',
+    client:'Eunoia Coffee Shop',
+    year:'2019',duration:'3 months',team:'4 members',deliverables:'6 outputs',scope:'Brand Strategy + Market Entry',
+    lists:[
+      {name:'Backlog',count:3,cards:[
+        {id:'KNC-BL1',title:'Franchising feasibility assessment (Phase 2 scope)',labels:[{c:'#8b5cf6',w:52}],members:[{i:'ZR',c:'#6366f1'}],due:null,checklist:null,badges:[]},
+        {id:'KNC-BL2',title:'Yogyakarta market entry brief — dependent on Solo pilot results',labels:[{c:'#6b778c',w:52}],members:[{i:'ZR',c:'#6366f1'}],due:null,checklist:null,badges:[{icon:'🔗',t:'Blocked'}]},
+        {id:'KNC-BL3',title:'Loyalty app RFP — digital CRM evaluation & vendor shortlist',labels:[{c:'#579dff',w:52}],members:[{i:'ZR',c:'#6366f1'}],due:null,checklist:null,badges:[]}
+      ]},
+      {name:'To Do',count:5,cards:[
+        {id:'KNC-001',title:'Primary research — 80 customer intercept surveys across 3 cities',labels:[{c:'#579dff',w:68},{c:'#f87171',w:44}],members:[{i:'RL',c:'#10b981'}],due:'Oct 10, 2021',checklist:{done:1,total:4},badges:[{icon:'📋',t:'4 checklist items'}]},
+        {id:'KNC-002',title:'Competitive mapping — 15 specialty cafés across 3 cities (price, concept)',labels:[{c:'#579dff',w:60}],members:[{i:'ZR',c:'#6366f1'},{i:'RL',c:'#10b981'}],due:'Oct 14, 2021',checklist:{done:0,total:3},badges:[]},
+        {id:'KNC-003',title:'Customer segmentation model — cluster analysis, 4 personas defined',labels:[{c:'#8b5cf6',w:52},{c:'#10b981',w:40}],members:[{i:'ZR',c:'#6366f1'}],due:'Oct 16, 2021',checklist:{done:0,total:3},badges:[]},
+        {id:'KNC-004',title:'Brand audit — current positioning, social media, Hotjar session recordings',labels:[{c:'#f59e0b',w:44}],members:[{i:'BC',c:'#ec4899'}],due:'Oct 20, 2021',checklist:{done:0,total:4},badges:[]},
+        {id:'KNC-005',title:'Insight synthesis — top 5 consumer insights driving repositioning',labels:[{c:'#10b981',w:60},{c:'#f87171',w:44}],members:[{i:'ZR',c:'#6366f1'}],due:'Oct 22, 2021',checklist:{done:0,total:2},badges:[{icon:'🏁',t:'Milestone'}]}
+      ]},
+      {name:'In Progress',count:6,cards:[
+        {id:'KNC-010',title:'Brand positioning statement — 3 concepts, client validation workshop',labels:[{c:'#8b5cf6',w:60},{c:'#f87171',w:36}],members:[{i:'ZR',c:'#6366f1'},{i:'BC',c:'#ec4899'}],due:'Nov 4, 2021',checklist:{done:3,total:4},badges:[]},
+        {id:'KNC-011',title:'Tone of voice guide — brand vocabulary, messaging hierarchy, copy examples',labels:[{c:'#8b5cf6',w:48}],members:[{i:'BC',c:'#ec4899'}],due:'Nov 6, 2021',checklist:{done:2,total:4},badges:[]},
+        {id:'KNC-012',title:'Visual direction brief — mood board, colour palette, photography style',labels:[{c:'#f59e0b',w:44}],members:[{i:'BC',c:'#ec4899'}],due:'Nov 10, 2021',checklist:{done:1,total:3},badges:[]},
+        {id:'KNC-013',title:'Solo market site assessment — evaluate 8 locations against 10 criteria',labels:[{c:'#579dff',w:52},{c:'#10b981',w:36}],members:[{i:'OL',c:'#8b5cf6'},{i:'ZR',c:'#6366f1'}],due:'Nov 15, 2021',checklist:{done:4,total:8},badges:[]},
+        {id:'KNC-014',title:'Financial model — Solo pilot unit economics (18-month P&L, break-even, IRR)',labels:[{c:'#f87171',w:36}],members:[{i:'ZR',c:'#6366f1'}],due:'Nov 16, 2021',checklist:{done:1,total:5},badges:[]},
+        {id:'KNC-015',title:'Go-to-market plan — 60-day Solo launch activation calendar',labels:[{c:'#10b981',w:48},{c:'#f59e0b',w:44}],members:[{i:'ZR',c:'#6366f1'},{i:'ML',c:'#ec4899'}],due:'Nov 20, 2021',checklist:{done:2,total:6},badges:[]}
+      ]},
+      {name:'In Review',count:4,cards:[
+        {id:'KNC-020',title:'Brand repositioning deck — client review v2 (15-slide presentation)',labels:[{c:'#8b5cf6',w:60},{c:'#f87171',w:36}],members:[{i:'ZR',c:'#6366f1'},{i:'BC',c:'#ec4899'}],due:'Nov 28, 2021',checklist:{done:3,total:3},badges:[{icon:'⚠️',t:'1 revision requested'}]},
+        {id:'KNC-021',title:'3-phase market entry roadmap — legal, ops, marketing, financial milestones',labels:[{c:'#10b981',w:60}],members:[{i:'ZR',c:'#6366f1'}],due:'Nov 28, 2021',checklist:{done:4,total:5},badges:[]},
+        {id:'KNC-022',title:'Social media content strategy — 90-day calendar, content pillar framework',labels:[{c:'#f59e0b',w:44},{c:'#579dff',w:44}],members:[{i:'ML',c:'#ec4899'}],due:'Dec 2, 2021',checklist:{done:3,total:4},badges:[]},
+        {id:'KNC-023',title:'Solo pilot budget proposal — CapEx + OpEx, funding options, investor brief',labels:[{c:'#f87171',w:36}],members:[{i:'ZR',c:'#6366f1'}],due:'Dec 3, 2021',checklist:{done:2,total:3},badges:[{icon:'💰',t:'Budget'}]}
+      ]},
+      {name:'Done',count:9,cards:[
+        {id:'KNC-030',title:'Final deliverables package — all strategy docs, brand guide, financial model',labels:[{c:'#10b981',w:60},{c:'#f87171',w:36}],members:[{i:'ZR',c:'#6366f1'}],due:'Dec 12, 2021',checklist:{done:5,total:5},badges:[{icon:'✅',t:'Completed'}]},
+        {id:'KNC-031',title:'Stakeholder debrief presentation — findings & recommendations (90-min)',labels:[{c:'#579dff',w:44}],members:[{i:'ZR',c:'#6366f1'},{i:'BC',c:'#ec4899'}],due:'Dec 12, 2021',checklist:{done:3,total:3},badges:[]},
+        {id:'KNC-032',title:'Post-engagement support plan — 30-day check-in & implementation accountability',labels:[{c:'#6b778c',w:44}],members:[{i:'ZR',c:'#6366f1'}],due:'Dec 15, 2021',checklist:{done:2,total:2},badges:[]},
+        {id:'KNC-033',title:'Performance marketing playbook — Instagram, GrabFood, GoFood channel strategy',labels:[{c:'#f59e0b',w:44},{c:'#8b5cf6',w:44}],members:[{i:'ML',c:'#ec4899'},{i:'ZR',c:'#6366f1'}],due:'Dec 10, 2021',checklist:{done:6,total:6},badges:[]},
+        {id:'KNC-034',title:'Kick-off meeting minutes and project charter',labels:[{c:'#6b778c',w:32}],members:[{i:'ZR',c:'#6366f1'}],due:'Oct 4, 2021',checklist:{done:3,total:3},badges:[]}
+      ]}
+    ]
+  },
+
+  jira:{
+    id:'jira',color:'var(--jira)',colorHex:'#0052cc',
+    name:'CRM Implementation & Digital Marketing Transformation Program',
+    client:'TechRetail Indonesia — Multi-Category E-Commerce Retailer',
+    year:'2025',duration:'5 months',team:'9 members',deliverables:'14 outputs',scope:'CRM + Performance Marketing',
+    sprint:{name:'Sprint 6',goal:'Launch A/B test framework and complete paid media audit',start:'Feb 12, 2024',end:'Feb 23, 2024',velocity:36,capacity:38,completed:14},
+    epics:[
+      {name:'Data Architecture',color:'#0052cc',bg:'#deebff'},
+      {name:'Segmentation',color:'#6554c0',bg:'#eae6ff'},
+      {name:'Paid Media',color:'#00875a',bg:'#e3fcef'},
+      {name:'Analytics',color:'#ff5630',bg:'#ffebe6'},
+      {name:'Handover',color:'#ff7a00',bg:'#fff0e1'}
+    ],
+    columns:[
+      {name:'To Do',issues:[
+        {id:'TRI-022',title:'Paid media strategy redesign — audience, bidding, budget allocation',type:'story',epic:2,priority:'high',points:13,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-031',title:'KPI framework — define 25 marketing KPIs across all channels',type:'story',epic:3,priority:'medium',points:8,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-041',title:'CRM operations playbook — processes, escalation, campaign calendar',type:'story',epic:4,priority:'medium',points:8,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-023',title:'UTM tagging system & data-driven attribution model (GA4)',type:'subtask',epic:2,priority:'medium',points:13,assignee:{i:'DE',c:'#10b981',n:'Dev Engineer'}}
+      ]},
+      {name:'In Progress',issues:[
+        {id:'TRI-014',title:'A/B test framework — subject lines, send time, content variants',type:'story',epic:1,priority:'high',points:13,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-021',title:'Performance marketing audit — Google Ads, Meta Ads, TikTok (6 months)',type:'story',epic:2,priority:'high',points:8,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-034',title:'Amplitude setup — funnel tracking, cohort analysis, retention curves',type:'subtask',epic:3,priority:'medium',points:8,assignee:{i:'DE',c:'#10b981',n:'Dev Engineer'}}
+      ]},
+      {name:'In Review',issues:[
+        {id:'TRI-013',title:'Email & WhatsApp automation flows — 15 flows across lifecycle stages',type:'story',epic:1,priority:'high',points:21,assignee:{i:'CT',c:'#f59e0b',n:'CRM Team'}},
+        {id:'TRI-033',title:'Monthly performance review template & reporting cadence doc',type:'story',epic:3,priority:'low',points:5,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}}
+      ]},
+      {name:'Done',issues:[
+        {id:'TRI-001',title:'Current state data audit — map all 4 platforms and data quality',type:'story',epic:0,priority:'high',points:8,assignee:{i:'DE',c:'#10b981',n:'Dev Engineer'}},
+        {id:'TRI-002',title:'Unified customer data model — single customer ID schema, field mapping',type:'story',epic:0,priority:'high',points:13,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-003',title:'CRM platform evaluation — shortlist 3 tools, scoring matrix, recommendation',type:'story',epic:0,priority:'medium',points:5,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}},
+        {id:'TRI-004',title:'CRM configuration & migration — 2.3M customer records',type:'story',epic:0,priority:'high',points:13,assignee:{i:'DE',c:'#10b981',n:'Dev Engineer'}},
+        {id:'TRI-011',title:'RFM segmentation model — Recency, Frequency, Monetary clustering',type:'story',epic:1,priority:'high',points:13,assignee:{i:'DA',c:'#8b5cf6',n:'Data Analyst'}},
+        {id:'TRI-012',title:'5 lifecycle stages — acquisition, activation, retention, reactivation, advocacy',type:'story',epic:1,priority:'high',points:8,assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'}}
+      ]}
+    ]
+  },
+
+  clickup:{
+    id:'clickup',color:'var(--clickup)',colorHex:'#7c6af7',
+    name:'Business Continuity Planning & Regulatory Change Management',
+    client:'Regional Commercial Bank, Jakarta',
+    year:'2020–2021',duration:'6 months',team:'8 members',deliverables:'16 outputs',scope:'BCM + Regulatory Compliance',
+    spaces:[
+      {name:'Business Impact Analysis',icon:'📊',tasks:5,done:5,color:'#10b981'},
+      {name:'BCP Development & Testing',icon:'🛡️',tasks:7,done:5,color:'#579dff'},
+      {name:'Regulatory Change Mgmt.',icon:'⚖️',tasks:5,done:5,color:'#7c6af7'}
+    ],
+    activeSpace:0,
+    groups:[
+      {name:'BIA — Space 1',color:'#10b981',tasks:[
+        {id:'BMB-001',title:'BIA methodology design — critical process criteria, RTO/RPO templates, scoring model',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jul 20, 2023',estimate:'16h',tags:['Framework','Critical']},
+        {id:'BMB-002',title:'BIA workshops — 8 sessions × 1 BU each (Treasury, IT, Retail, HR, Credit, Ops, Compliance, Finance)',status:'done',statusColor:'#10b981',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Aug 5, 2023',estimate:'40h',tags:['Workshop']},
+        {id:'BMB-003',title:'Critical process register — 45 critical processes mapped across 8 BUs with dependencies',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'RA',c:'#f59e0b',n:'Risk Analyst'},due:'Aug 10, 2023',estimate:'20h',tags:['Register']},
+        {id:'BMB-004',title:'RTO/RPO matrix — recovery time and point objectives per critical process',status:'done',statusColor:'#10b981',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Aug 16, 2023',estimate:'12h',tags:['BCP']},
+        {id:'BMB-005',title:'BIA Report v1.0 — consolidated findings, top 12 critical processes, recovery priorities (35 pages)',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Aug 22, 2023',estimate:'24h',tags:['Deliverable','Milestone']}
+      ]},
+      {name:'BCP Development — Space 2',color:'#579dff',tasks:[
+        {id:'BMB-010',title:'BCM Policy & Framework document — board-level policy, scope, governance (OJK POJK 18/2016)',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Sep 8, 2023',estimate:'20h',tags:['Policy','Critical']},
+        {id:'BMB-011',title:'BCP Playbooks — 6 scenarios: IT outage, data centre failure, pandemic, flood, cyber, key person loss',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Oct 15, 2023',estimate:'80h',tags:['Playbook','BCP']},
+        {id:'BMB-012',title:'Crisis Communication Plan — internal escalation tree, external comms, media response guide',status:'done',statusColor:'#10b981',priority:'high',assignee:{i:'PR',c:'#ec4899',n:'PR Head'},due:'Oct 20, 2023',estimate:'16h',tags:['Comms']},
+        {id:'BMB-013',title:'BCP tabletop simulation — IT outage scenario, 4-hour exercise, 25 participants (senior mgmt + IT)',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Nov 10, 2023',estimate:'32h',tags:['Simulation','Test']},
+        {id:'BMB-014',title:'Gap remediation — 14 gaps identified in tabletop, all assigned to owners and resolved',status:'done',statusColor:'#10b981',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Nov 30, 2023',estimate:'24h',tags:['Remediation']},
+        {id:'BMB-015',title:'BCM annual review mechanism — calendar, review triggers, ownership matrix, version control',status:'done',statusColor:'#10b981',priority:'medium',assignee:{i:'CM',c:'#8b5cf6',n:'Compliance Mgr'},due:'Dec 10, 2023',estimate:'8h',tags:['Process']},
+        {id:'BMB-016',title:'BCP validation test (IT + cyber scenario) — post-remediation retest, pass/fail scorecard',status:'inprog',statusColor:'#fdab3d',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Dec 20, 2023',estimate:'16h',tags:['Test']}
+      ]},
+      {name:'Regulatory Change Mgmt — Space 3',color:'#7c6af7',tasks:[
+        {id:'BMB-020',title:'Regulatory universe mapping — 38 regulations across OJK, BI, LPS, PPATK (4 regulators)',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'CM',c:'#8b5cf6',n:'Compliance Mgr'},due:'Jul 28, 2023',estimate:'16h',tags:['Compliance','Mapping']},
+        {id:'BMB-021',title:'Regulatory change management process — monitoring, impact assessment, implementation workflow',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Sep 20, 2023',estimate:'24h',tags:['Framework','RACI']},
+        {id:'BMB-022',title:'Capacity building programme — 4-module training for Compliance and Risk teams (20 staff)',status:'done',statusColor:'#10b981',priority:'high',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Nov 5, 2023',estimate:'32h',tags:['Training']},
+        {id:'BMB-023',title:'Risk Committee charter — terms of reference, meeting cadence, agenda template, escalation protocol',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Dec 5, 2023',estimate:'16h',tags:['Governance']},
+        {id:'BMB-024',title:'OJK regulatory submission package — 120-page filing, POJK 18/2016 compliant, Board-approved',status:'done',statusColor:'#10b981',priority:'urgent',assignee:{i:'ZR',c:'#6366f1',n:'Zulham Rasyid'},due:'Jan 15, 2024',estimate:'40h',tags:['Deliverable','Milestone']}
+      ]}
+    ]
+  }
+};
+
+/* ──────────────────────────────────────────
+   OVERVIEW
+   ────────────────────────────────────────── */
+function renderOverview(){
+  const cards=[
+    {tool:'asana',label:'Asana',color:'var(--asana)',icon:'A',name:'ESG Risk Assessment & IRM Program',client:'PT Nusantara Energi Prima',dur:'6 months',team:'7',scope:'Risk + ESG'},
+    {tool:'monday',label:'Monday.com',color:'var(--monday)',icon:'M',name:'F&B Operations Transformation',client:'Tentang Kita Coffee Shop',dur:'4 months',team:'6',scope:'Ops + Revenue'},
+    {tool:'trello',label:'Trello',color:'var(--trello)',icon:'T',name:'Brand Repositioning & Market Entry',client:'Eunoia Coffee Shop',dur:'3 months',team:'4',scope:'Brand + GTM'},
+    {tool:'jira',label:'Jira',color:'var(--jira)',icon:'J',name:'CRM & Digital Marketing Transformation',client:'TechRetail Indonesia',dur:'5 months',team:'9',scope:'CRM + Marketing'},
+    {tool:'clickup',label:'ClickUp',color:'var(--clickup)',icon:'C',name:'BCP & Regulatory Change Management',client:'Regional Commercial Bank, Jakarta',dur:'6 months',team:'8',scope:'BCM + Compliance'}
+  ];
+  const g=document.getElementById('ov-grid');
+  g.innerHTML=cards.map(c=>`
+    <div class="proj-card ${c.tool}" onclick="showPanel('${c.tool}')">
+      <div class="pc-tool" style="color:${c.color}">
+        <div style="width:18px;height:18px;border-radius:4px;background:${c.color}20;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${c.color}">${c.icon}</div>
+        ${c.label}
+      </div>
+      <div class="pc-title">${c.name}</div>
+      <div class="pc-client">${c.client}</div>
+      <div class="pc-meta">
+        <div class="pc-meta-item">⏱ ${c.dur}</div>
+        <div class="pc-meta-item">👥 ${c.team} members</div>
+        <div class="pc-meta-item">📌 ${c.scope}</div>
+      </div>
+      <div class="pc-open">View Board →</div>
+    </div>`).join('');
+}
+
+/* ──────────────────────────────────────────
+   ASANA RENDER
+   ────────────────────────────────────────── */
+function renderAsana(){
+  const p=PROJECTS.asana;
+  const el=document.getElementById('panel-asana');
+  const prioMap={high:{c:'#e53935',l:'High'},medium:{c:'#f57c00',l:'Medium'},low:{c:'#1e88e5',l:'Low'}};
+  const tagMap={'Milestone':'tag-purple','Deliverable':'tag-purple','All Teams':'tag-gray','Discovery':'tag-blue','Risk':'tag-red','Qualitative':'tag-blue','Critical Path':'tag-red','Critical':'tag-red','ESG':'tag-teal','Governance':'tag-purple','Framework':'tag-purple','Controls':'tag-blue','Testing':'tag-blue','KPI':'tag-green','Dashboard':'tag-green','BCP':'tag-teal','Training':'tag-gray','GRI':'tag-teal'};
+  const statusMap={done:'done',inprog:'inprog',todo:''};
+
+  const rows=p.sections.map(sec=>`
+    <div class="asana-section">
+      <div class="asana-sec-header" onclick="toggleSection(this)">
+        <span class="asana-sec-expand">▼</span>
+        <div class="asana-sec-color" style="background:${sec.color}"></div>
+        <span class="asana-sec-name">${sec.name}</span>
+        <span class="asana-sec-count">${sec.tasks.length}</span>
+      </div>
+      <div class="asana-sec-body">
+        ${sec.tasks.map(t=>`
+        <div class="asana-task-row" onclick='openDetail(${JSON.stringify({tool:"asana",t:JSON.stringify(t)})})'>
+          <div class="asana-check ${statusMap[t.status]}"></div>
+          <div class="asana-task-name${t.status==='done'?' done-text':''}">${t.title}</div>
+          <div class="asana-assignee">
+            <div class="a-avatar" style="background:${t.assignee.c}">${t.assignee.i}</div>
+            <span class="a-name">${t.assignee.n}</span>
+          </div>
+          <div class="asana-due${t.due==='Mar 25, 2023'?' soon':''}">${t.due}</div>
+          <div class="asana-priority">
+            <div class="prio-dot" style="background:${prioMap[t.priority].c}"></div>
+            <span class="prio-label">${prioMap[t.priority].l}</span>
+          </div>
+          <div class="asana-tags">${t.tags.slice(0,2).map(tag=>`<span class="a-tag ${tagMap[tag]||'tag-gray'}">${tag}</span>`).join('')}</div>
+        </div>`).join('')}
+        <div class="asana-task-row" style="cursor:default;opacity:.5"><div></div><div style="font-size:12px;color:#aaa;padding:0 8px">+ Add task</div></div>
+      </div>
+    </div>`).join('');
+
+  el.innerHTML=`
+    <div class="tool-header">
+      <div class="th-breadcrumb"><span style="color:#f06a6a;font-weight:600">Asana</span> › Projects › ESG Risk Program</div>
+      <div class="th-top">
+        <div class="th-meta">
+          <div class="th-badge" style="background:#f06a6a20;color:#f06a6a">● Asana</div>
+          <div class="th-title">${p.name}</div>
+          <div class="th-client">${p.client} · ${p.year}</div>
+        </div>
+        <div class="th-stats">
+          <div class="th-stat"><div class="th-stat-n">${p.duration}</div><div class="th-stat-l">Duration</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.team}</div><div class="th-stat-l">Team size</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.deliverables}</div><div class="th-stat-l">Deliverables</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-view-tabs">
+      <button class="tvt active">List</button>
+      <button class="tvt">Board</button>
+      <button class="tvt">Timeline</button>
+      <button class="tvt">Calendar</button>
+    </div>
+    <div class="board-area">
+      <div class="asana-board">
+        <div class="asana-toolbar">
+          <button class="asana-tb-btn">Filter</button>
+          <button class="asana-tb-btn">Sort</button>
+          <div class="asana-tb-sep"></div>
+          <button class="asana-tb-btn" style="color:var(--asana);border-color:var(--asana)">+ Add task</button>
+        </div>
+        <div class="asana-col-header">
+          <div></div><div>Task name</div><div>Assignee</div><div>Due date</div><div>Priority</div><div>Tags</div>
+        </div>
+        ${rows}
+      </div>
+    </div>`;
+}
+
+/* ──────────────────────────────────────────
+   MONDAY RENDER
+   ────────────────────────────────────────── */
+function renderMonday(){
+  const p=PROJECTS.monday;
+  const el=document.getElementById('panel-monday');
+  const statusClass={done:'mon-done',inprog:'mon-prog',todo:'mon-todo',stuck:'mon-stuck',review:'mon-review',info:'mon-info'};
+  const statusLabel={done:'Done',inprog:'Working on it',todo:'Not Started',stuck:'Stuck',review:'In Review',info:'Info'};
+  const prioColor={high:'#e53935',medium:'#f57c00',low:'#1e88e5'};
+
+  const rows=p.groups.map(g=>`
+    <div class="monday-group">
+      <div class="mon-group-header" onclick="toggleSection(this)">
+        <div class="mon-gh-bar" style="background:${g.color}"></div>
+        <span class="mon-gh-name">${g.name}</span>
+        <span class="mon-gh-count">${g.tasks.length} items</span>
+        <span style="margin-left:auto;font-size:10px;color:#555">▼</span>
+      </div>
+      <div class="mon-sec-body">
+        ${g.tasks.map(t=>`
+        <div class="mon-task-row" onclick='openDetail(${JSON.stringify({tool:"monday",t:JSON.stringify(t)})})'>
+          <div class="mon-cell ellipsis"><span class="mon-task-name">${t.name}</span></div>
+          <div class="mon-cell"><div class="a-avatar" style="background:${t.owner.c};width:24px;height:24px;font-size:9px">${t.owner.i}</div><span style="font-size:11px;margin-left:6px;color:#888">${t.owner.n.split(' ')[0]}</span></div>
+          <div class="mon-cell"><span class="mon-status-pill ${statusClass[t.status]||'mon-todo'}">${statusLabel[t.status]||'Not Started'}</span></div>
+          <div class="mon-cell" style="font-size:12px;color:#888">${t.due}</div>
+          <div class="mon-cell"><div class="prio-dot" style="background:${prioColor[t.priority]};width:10px;height:10px;margin-right:4px"></div><span style="font-size:11px;color:#888;text-transform:capitalize">${t.priority}</span></div>
+          <div class="mon-cell" style="flex-direction:column;align-items:flex-start;gap:2px;padding:6px">
+            <span style="font-size:10px;color:#888">${t.progress}%</span>
+            <div class="mon-progress-bar"><div class="mon-progress-fill" style="width:${t.progress}%;background:${g.color}"></div></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  el.innerHTML=`
+    <div class="tool-header">
+      <div class="th-breadcrumb"><span style="color:var(--monday);font-weight:600">Monday.com</span> › Workspaces › F&B Consulting</div>
+      <div class="th-top">
+        <div class="th-meta">
+          <div class="th-badge" style="background:#ff7a0020;color:var(--monday)">● Monday.com</div>
+          <div class="th-title">${p.name}</div>
+          <div class="th-client">${p.client} · ${p.year}</div>
+        </div>
+        <div class="th-stats">
+          <div class="th-stat"><div class="th-stat-n">${p.duration}</div><div class="th-stat-l">Duration</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.team}</div><div class="th-stat-l">Team size</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.deliverables}</div><div class="th-stat-l">Deliverables</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-view-tabs">
+      <button class="tvt active">Main Table</button>
+      <button class="tvt">Kanban</button>
+      <button class="tvt">Timeline</button>
+      <button class="tvt">Dashboard</button>
+    </div>
+    <div class="board-area">
+      <div class="monday-board">
+        <div class="monday-toolbar">
+          <button class="mon-tb-btn" style="color:var(--monday);border-color:var(--monday)">+ New Item</button>
+          <button class="mon-tb-btn">Filter</button>
+          <button class="mon-tb-btn">Sort</button>
+          <button class="mon-tb-btn">Group by</button>
+        </div>
+        <div class="monday-col-header">
+          <div class="mon-ch">Item</div>
+          <div class="mon-ch">Owner</div>
+          <div class="mon-ch">Status</div>
+          <div class="mon-ch">Due Date</div>
+          <div class="mon-ch">Priority</div>
+          <div class="mon-ch">Progress</div>
+        </div>
+        ${rows}
+      </div>
+    </div>`;
+}
+
+/* ──────────────────────────────────────────
+   TRELLO RENDER
+   ────────────────────────────────────────── */
+function renderTrello(){
+  const p=PROJECTS.trello;
+  const el=document.getElementById('panel-trello');
+
+  const lists=p.lists.map(l=>`
+    <div class="trello-list">
+      <div class="trello-list-header">
+        <span class="tl-name">${l.name}</span>
+        <span class="tl-count">${l.count}</span>
+      </div>
+      <div class="trello-cards">
+        ${l.cards.map(c=>`
+        <div class="trello-card" onclick='openDetail(${JSON.stringify({tool:"trello",t:JSON.stringify(c)})})'>
+          <div class="tc-labels">${c.labels.map(lb=>`<div class="tc-label" style="background:${lb.c};width:${lb.w}px"></div>`).join('')}</div>
+          <div class="tc-title">${c.title}</div>
+          ${c.checklist?`<div class="tc-checklist"><div class="tc-cl-fill" style="width:${Math.round(c.checklist.done/c.checklist.total*100)}%;background:${c.checklist.done===c.checklist.total?'#56b360':'#579dff'}"></div></div>`:``}
+          <div class="tc-footer">
+            <div class="tc-badges">
+              ${c.due?`<span class="tc-badge" style="color:${l.name==='Done'?'#56b360':'#8c9bab'}">📅 ${c.due}</span>`:''}
+              ${c.checklist?`<span class="tc-badge">☑ ${c.checklist.done}/${c.checklist.total}</span>`:''}
+              ${c.badges.map(b=>`<span class="tc-badge">${b.icon} ${b.t}</span>`).join('')}
+            </div>
+            <div class="tc-members">${c.members.map(m=>`<div class="tc-member" style="background:${m.c}">${m.i}</div>`).join('')}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="trello-add-card"><button class="tac-btn">+ Add a card</button></div>
+    </div>`).join('');
+
+  el.innerHTML=`
+    <div class="tool-header">
+      <div class="th-breadcrumb"><span style="color:var(--trello);font-weight:600">Trello</span> › Boards › Kopi Nusantara</div>
+      <div class="th-top">
+        <div class="th-meta">
+          <div class="th-badge" style="background:#579dff20;color:var(--trello)">● Trello</div>
+          <div class="th-title">${p.name}</div>
+          <div class="th-client">${p.client} · ${p.year}</div>
+        </div>
+        <div class="th-stats">
+          <div class="th-stat"><div class="th-stat-n">${p.duration}</div><div class="th-stat-l">Duration</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.team}</div><div class="th-stat-l">Team size</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.deliverables}</div><div class="th-stat-l">Deliverables</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-view-tabs">
+      <button class="tvt active">Board</button>
+      <button class="tvt">Table</button>
+      <button class="tvt">Calendar</button>
+    </div>
+    <div class="board-area">
+      <div class="trello-board">${lists}</div>
+    </div>`;
+}
+
+/* ──────────────────────────────────────────
+   JIRA RENDER
+   ────────────────────────────────────────── */
+function renderJira(){
+  const p=PROJECTS.jira;
+  const el=document.getElementById('panel-jira');
+  const sp=p.sprint;
+  const prioIcon={high:'🔴',medium:'🟡',low:'🔵'};
+  const typeStyle={story:{bg:'#36b37e',t:'S'},subtask:{bg:'#0052cc',t:'ST'},bug:{bg:'#e53935',t:'B'},task:{bg:'#4a9cf6',t:'T'}};
+
+  const cols=p.columns.map(col=>`
+    <div class="jira-col">
+      <div class="jira-col-header">
+        <span>${col.name.toUpperCase()}</span>
+        <span class="jira-col-count">${col.issues.length}</span>
+      </div>
+      ${col.issues.map(i=>{
+        const ep=p.epics[i.epic];
+        const ty=typeStyle[i.type]||typeStyle.task;
+        return `<div class="jira-issue" onclick='openDetail(${JSON.stringify({tool:"jira",t:JSON.stringify(i)})})'>
+          <div class="ji-top">
+            <div class="ji-title">${i.title}</div>
+            <div class="ji-assignee" style="background:${i.assignee.c}">${i.assignee.i}</div>
+          </div>
+          <div class="ji-meta">
+            <div class="ji-left">
+              <span class="ji-type" style="background:${ty.bg}">${ty.t}</span>
+              <span class="ji-id">${i.id}</span>
+              <span class="ji-epic" style="background:${ep.bg};color:${ep.color}">${ep.name}</span>
+            </div>
+            <div class="ji-right">
+              <span class="ji-prio">${prioIcon[i.priority]||'⚪'}</span>
+              <div class="ji-points${i.points?' estimated':''}">${i.points}</div>
+            </div>
+          </div>
+        </div>`;}).join('')}
+    </div>`).join('');
+
+  el.innerHTML=`
+    <div class="tool-header">
+      <div class="th-breadcrumb"><span style="color:var(--jira);font-weight:600">Jira</span> › Projects › TRI › Active Sprint</div>
+      <div class="th-top">
+        <div class="th-meta">
+          <div class="th-badge" style="background:#0052cc20;color:var(--jira)">● Jira</div>
+          <div class="th-title">${p.name}</div>
+          <div class="th-client">${p.client} · ${p.year}</div>
+        </div>
+        <div class="th-stats">
+          <div class="th-stat"><div class="th-stat-n">${p.duration}</div><div class="th-stat-l">Duration</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.team}</div><div class="th-stat-l">Team size</div></div>
+          <div class="th-stat"><div class="th-stat-n">10</div><div class="th-stat-l">Sprints</div></div>
+          <div class="th-stat"><div class="th-stat-n">320</div><div class="th-stat-l">Story pts</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-view-tabs">
+      <button class="tvt">Backlog</button>
+      <button class="tvt active">Active Sprint</button>
+      <button class="tvt">Roadmap</button>
+      <button class="tvt">Reports</button>
+    </div>
+    <div class="board-area">
+      <div class="jira-board">
+        <div class="jira-sprint-header">
+          <div class="jira-sh-top">
+            <span class="jira-sh-badge">SPRINT 6</span>
+            <span class="jira-sh-name">${sp.name} — ${sp.goal}</span>
+          </div>
+          <div class="jira-sh-stats">
+            <div class="jira-sh-stat">📅 ${sp.start} – ${sp.end}</div>
+            <div class="jira-sh-stat">⚡ Velocity: <strong>${sp.velocity}</strong></div>
+            <div class="jira-sh-stat">🎯 Capacity: <strong>${sp.capacity} pts</strong></div>
+            <div class="jira-sh-stat">✅ Completed: <strong>${sp.completed} issues</strong></div>
+          </div>
+        </div>
+        <div class="jira-epics">
+          ${p.epics.map(e=>`<span class="jira-epic" style="background:${e.bg};color:${e.color}">${e.name}</span>`).join('')}
+        </div>
+        <div class="jira-cols">${cols}</div>
+      </div>
+    </div>`;
+}
+
+/* ──────────────────────────────────────────
+   CLICKUP RENDER
+   ────────────────────────────────────────── */
+function renderClickup(){
+  const p=PROJECTS.clickup;
+  const el=document.getElementById('panel-clickup');
+  const prioColors={urgent:'#e53935',high:'#f57c00',medium:'#1e88e5',low:'#43a047'};
+  const tagColors=['#ede7f6:#6a1b9a','#e3f2fd:#1565c0','#e8f5e9:#2e7d32','#fff3e0:#e65100','#fce4ec:#c62828'];
+
+  const rows=p.groups.map(g=>`
+    <div class="cu-group">
+      <div class="cu-group-header" onclick="toggleSection(this)">
+        <div class="cu-gh-bar" style="background:${g.color}"></div>
+        <span class="cu-gh-name">${g.name}</span>
+        <span class="cu-gh-count">${g.tasks.length} tasks</span>
+        <span style="margin-left:auto;font-size:10px;color:#555">▼</span>
+      </div>
+      <div class="cu-sec-body">
+        ${g.tasks.map((t,idx)=>{
+          const tc=tagColors[idx%tagColors.length].split(':');
+          return `<div class="cu-task-row" onclick='openDetail(${JSON.stringify({tool:"clickup",t:JSON.stringify(t)})})'>
+            <div class="cu-cell"><div class="cu-prio-flag" style="background:${prioColors[t.priority]||'#888'}"></div></div>
+            <div class="cu-cell"><span class="cu-status-pill" style="background:${t.statusColor}20;color:${t.statusColor}">${t.status.toUpperCase()}</span></div>
+            <div class="cu-cell ellipsis" style="font-size:12px;color:#c4c8d8">${t.title}</div>
+            <div class="cu-cell"><div class="a-avatar" style="background:${t.assignee.c};width:22px;height:22px;font-size:8px">${t.assignee.i}</div><span style="font-size:10px;color:#666;margin-left:5px">${t.assignee.n.split(' ')[0]}</span></div>
+            <div class="cu-cell" style="font-size:11px;color:#666">${t.due}</div>
+            <div class="cu-cell cu-time">${t.estimate}</div>
+            <div class="cu-cell" style="gap:3px;flex-wrap:wrap">${t.tags.slice(0,2).map(tg=>`<span class="cu-tag" style="background:${tc[0]};color:${tc[1]}">${tg}</span>`).join('')}</div>
+          </div>`;}).join('')}
+      </div>
+    </div>`).join('');
+
+  el.innerHTML=`
+    <div class="tool-header">
+      <div class="th-breadcrumb"><span style="color:var(--clickup);font-weight:600">ClickUp</span> › Workspace › Bank Maju Bersama BCM</div>
+      <div class="th-top">
+        <div class="th-meta">
+          <div class="th-badge" style="background:#7c6af720;color:var(--clickup)">● ClickUp</div>
+          <div class="th-title">${p.name}</div>
+          <div class="th-client">${p.client} · ${p.year}</div>
+        </div>
+        <div class="th-stats">
+          <div class="th-stat"><div class="th-stat-n">${p.duration}</div><div class="th-stat-l">Duration</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.team}</div><div class="th-stat-l">Team</div></div>
+          <div class="th-stat"><div class="th-stat-n">${p.deliverables}</div><div class="th-stat-l">Deliverables</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-view-tabs">
+      <button class="tvt active">List</button>
+      <button class="tvt">Board</button>
+      <button class="tvt">Gantt</button>
+      <button class="tvt">Workload</button>
+    </div>
+    <div class="board-area">
+      <div class="clickup-shell">
+        <div class="clickup-spaces">
+          <div class="cu-spaces-title">Spaces</div>
+          ${p.spaces.map((s,i)=>`
+          <div class="cu-space${i===0?' active':''}" onclick="setCuSpace(${i},this)">
+            <div class="cu-space-name">${s.icon} ${s.name}</div>
+            <div class="cu-space-meta">
+              <span><div class="cu-space-dot" style="background:${s.color};display:inline-block"></div>${s.tasks} tasks</span>
+              <span>${s.done}/${s.tasks} done</span>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div class="cu-list">
+          <div class="cu-toolbar">
+            <span class="cu-space-header" id="cu-space-title">📊 Business Impact Analysis</span>
+            <button class="cu-tb-btn" style="margin-left:auto">+ Add Task</button>
+            <button class="cu-tb-btn">Filter</button>
+            <button class="cu-tb-btn">Group</button>
+          </div>
+          <div class="cu-col-header">
+            <div class="cu-ch"></div>
+            <div class="cu-ch">Status</div>
+            <div class="cu-ch">Task</div>
+            <div class="cu-ch">Assignee</div>
+            <div class="cu-ch">Due Date</div>
+            <div class="cu-ch">Estimate</div>
+            <div class="cu-ch">Tags</div>
+          </div>
+          ${rows}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ──────────────────────────────────────────
+   DETAIL PANEL
+   ────────────────────────────────────────── */
+function openDetail(data){
+  const t=JSON.parse(data.t);
+  const tool=data.tool;
+  const toolColors={asana:['#f06a6a','Asana'],monday:['#ff7a00','Monday.com'],trello:['#579dff','Trello'],jira:['#0052cc','Jira'],clickup:['#7c6af7','ClickUp']};
+  const [tc,tn]=toolColors[tool];
+
+  let body='';
+  if(tool==='asana'){
+    const st={done:'✅ Done',inprog:'🔄 In Progress',todo:'⭕ To Do'}[t.status]||t.status;
+    const prioColor={high:'#e53935',medium:'#f57c00',low:'#1e88e5'}[t.priority];
+    body=`
+      <div class="dp-section">
+        <div class="dp-field"><div class="dp-field-label">ID</div><div class="dp-field-value" style="font-family:var(--mono);font-size:11px;color:${tc}">${t.id}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Status</div><div class="dp-field-value">${st}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Priority</div><div class="dp-field-value"><span style="color:${prioColor};font-weight:600;text-transform:capitalize">${t.priority}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Assignee</div><div class="dp-field-value"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:${t.assignee.c};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${t.assignee.i}</span>${t.assignee.n}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Due date</div><div class="dp-field-value">${t.due}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Tags</div><div class="dp-field-value" style="display:flex;gap:4px;flex-wrap:wrap">${t.tags.map(tg=>`<span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:#e8f0fe;color:#1a73e8">${tg}</span>`).join('')}</div></div>
+      </div>
+      <div class="dp-section"><div class="dp-sec-title">Description</div><div class="dp-desc">${t.desc}</div></div>
+      ${t.subtasks&&t.subtasks.length?`<div class="dp-section"><div class="dp-sec-title">Subtasks (${t.subtasks.length})</div><div class="dp-checklist">${t.subtasks.map(s=>`<div class="dp-cl-item"><div class="dp-cl-check${s.d?' done':''}">✓</div><span>${s.t}</span></div>`).join('')}</div></div>`:''}
+      ${t.comments&&t.comments.length?`<div class="dp-section"><div class="dp-sec-title">Comments</div>${t.comments.map(c=>`<div class="dp-comment"><div class="dp-c-avatar" style="background:${c.a.c}">${c.a.i}</div><div class="dp-c-body"><div class="dp-c-header"><span class="dp-c-name">${c.a.n}</span><span class="dp-c-time">${c.t}</span></div><div class="dp-c-text">${c.m}</div></div></div>`).join('')}</div>`:''}`;
+  } else if(tool==='monday'){
+    const stLabel={done:'✅ Done',inprog:'🔄 Working on it',todo:'⭕ Not Started'}[t.status]||t.status;
+    body=`
+      <div class="dp-section">
+        <div class="dp-field"><div class="dp-field-label">ID</div><div class="dp-field-value" style="font-family:var(--mono);font-size:11px;color:${tc}">${t.id}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Status</div><div class="dp-field-value">${stLabel}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Owner</div><div class="dp-field-value"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:${t.owner.c};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${t.owner.i}</span>${t.owner.n}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Due date</div><div class="dp-field-value">${t.due}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Priority</div><div class="dp-field-value" style="text-transform:capitalize;font-weight:600">${t.priority}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Progress</div><div class="dp-field-value"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;border-radius:3px;background:${tc};width:${t.progress}%"></div></div><span style="font-size:12px;color:var(--t2)">${t.progress}%</span></div></div></div>
+        <div class="dp-field"><div class="dp-field-label">Tags</div><div class="dp-field-value" style="display:flex;gap:4px;flex-wrap:wrap">${t.tags.map(tg=>`<span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:#fff3e0;color:#e65100">${tg}</span>`).join('')}</div></div>
+      </div>
+      <div class="dp-section"><div class="dp-sec-title">Task Details</div><div class="dp-desc">This item is part of the <strong style="color:var(--t1)">${t.id.startsWith('AR-0')?'Business Diagnostic':t.id.startsWith('AR-01')?'SOP Development':t.id.startsWith('AR-02')?'KPI System':'Revenue Recovery'}</strong> group. Full task description, attachments, and update history are tracked in the Monday.com item page.</div></div>
+      <div class="dp-section"><div class="dp-sec-title">Activity</div>
+        <div class="dp-activity">📝 Item created and assigned to ${t.owner.n}</div>
+        <div class="dp-activity">🔄 Status updated to: ${t.status}</div>
+        <div class="dp-activity" style="color:${tc}">✅ Progress set to ${t.progress}%</div>
+      </div>`;
+  } else if(tool==='trello'){
+    body=`
+      <div class="dp-section">
+        <div class="dp-field"><div class="dp-field-label">Card ID</div><div class="dp-field-value" style="font-family:var(--mono);font-size:11px;color:${tc}">${t.id}</div></div>
+        ${t.due?`<div class="dp-field"><div class="dp-field-label">Due date</div><div class="dp-field-value">${t.due}</div></div>`:''}
+        <div class="dp-field"><div class="dp-field-label">Members</div><div class="dp-field-value" style="display:flex;gap:6px">${t.members.map(m=>`<span style="width:26px;height:26px;border-radius:50%;background:${m.c};display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff">${m.i}</span>`).join('')}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Labels</div><div class="dp-field-value" style="display:flex;gap:4px;flex-wrap:wrap">${t.labels.map(lb=>`<div style="height:10px;width:${lb.w}px;border-radius:4px;background:${lb.c}"></div>`).join('')}</div></div>
+      </div>
+      <div class="dp-section"><div class="dp-sec-title">Description</div><div class="dp-desc">Click to add a description for this card. All relevant context, links, and notes for this card are tracked here.</div></div>
+      ${t.checklist?`<div class="dp-section"><div class="dp-sec-title">Checklist (${t.checklist.done}/${t.checklist.total})</div><div style="margin-bottom:8px"><div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:#579dff;border-radius:3px;width:${Math.round(t.checklist.done/t.checklist.total*100)}%"></div></div></div></div>`:''}
+      <div class="dp-section"><div class="dp-sec-title">Activity</div>
+        <div class="dp-activity">📌 Card created</div>
+        ${t.due?`<div class="dp-activity">📅 Due date set: ${t.due}</div>`:''}
+        <div class="dp-activity">👤 Members assigned</div>
+      </div>`;
+  } else if(tool==='jira'){
+    const ep=PROJECTS.jira.epics[t.epic];
+    const prioLabel={high:'🔴 High',medium:'🟡 Medium',low:'🔵 Low'}[t.priority];
+    const typeLabel={story:'📖 Story',subtask:'📎 Sub-task',bug:'🐛 Bug',task:'✅ Task'}[t.type];
+    body=`
+      <div class="dp-section">
+        <div class="dp-field"><div class="dp-field-label">Ticket ID</div><div class="dp-field-value" style="font-family:var(--mono);font-size:12px;font-weight:600;color:${tc}">${t.id}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Type</div><div class="dp-field-value">${typeLabel}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Epic</div><div class="dp-field-value"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px;background:${ep.bg};color:${ep.color}">${ep.name}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Priority</div><div class="dp-field-value">${prioLabel}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Story pts</div><div class="dp-field-value"><span style="width:28px;height:28px;border-radius:50%;border:2px solid ${tc};display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:${tc}">${t.points}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Assignee</div><div class="dp-field-value"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:${t.assignee.c};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${t.assignee.i}</span>${t.assignee.n}</span></div></div>
+      </div>
+      <div class="dp-section"><div class="dp-sec-title">Description</div><div class="dp-desc">This story covers the work required to ${t.title.toLowerCase()}. Acceptance criteria, technical notes, and design references are linked in the issue body. Development follow-up tracked via sub-tasks.</div></div>
+      <div class="dp-section"><div class="dp-sec-title">Activity</div>
+        <div class="dp-activity">🆕 Issue created and added to Sprint 6</div>
+        <div class="dp-activity">👤 Assigned to ${t.assignee.n}</div>
+        <div class="dp-activity">🎯 Story points estimated: ${t.points} pts</div>
+      </div>`;
+  } else if(tool==='clickup'){
+    body=`
+      <div class="dp-section">
+        <div class="dp-field"><div class="dp-field-label">Task ID</div><div class="dp-field-value" style="font-family:var(--mono);font-size:11px;color:${tc}">${t.id}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Status</div><div class="dp-field-value"><span style="font-weight:700;color:${t.statusColor}">${t.status.toUpperCase()}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Priority</div><div class="dp-field-value" style="text-transform:capitalize;font-weight:600">${t.priority}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Assignee</div><div class="dp-field-value"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;background:${t.assignee.c};display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${t.assignee.i}</span>${t.assignee.n}</span></div></div>
+        <div class="dp-field"><div class="dp-field-label">Due date</div><div class="dp-field-value">${t.due}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Estimate</div><div class="dp-field-value" style="font-family:var(--mono)">${t.estimate}</div></div>
+        <div class="dp-field"><div class="dp-field-label">Tags</div><div class="dp-field-value" style="display:flex;gap:4px;flex-wrap:wrap">${t.tags.map(tg=>`<span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:#1e1e2e;color:#aab0be;border:1px solid #2e2e3e">${tg}</span>`).join('')}</div></div>
+      </div>
+      <div class="dp-section"><div class="dp-sec-title">Task Description</div><div class="dp-desc">${t.title}. This task is part of the BCM engagement for Bank Maju Bersama. All related documents, templates, and review notes are attached in the ClickUp task view. Time tracking is enabled.</div></div>
+      <div class="dp-section"><div class="dp-sec-title">Activity Log</div>
+        <div class="dp-activity">🆕 Task created — assigned to ${t.assignee.n}</div>
+        <div class="dp-activity">⏱ Time tracked: ${t.estimate}</div>
+        <div class="dp-activity" style="color:${t.statusColor}">📋 Status set to: ${t.status}</div>
+      </div>`;
+  }
+
+  document.getElementById('detail-content').innerHTML=`
+    <div class="dp-header">
+      <div>
+        <div class="dp-tool-badge" style="background:${tc}20;color:${tc}">${tn}</div>
+        <div class="dp-title">${t.title||t.name||t.id}</div>
+      </div>
+      <button class="dp-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="dp-body">${body}</div>`;
+
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closeDetail(){
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+}
+
+/* ──────────────────────────────────────────
+   SECTION TOGGLE
+   ────────────────────────────────────────── */
+function toggleSection(header){
+  const body=header.nextElementSibling;
+  if(!body) return;
+  const isCollapsed=body.style.display==='none';
+  body.style.display=isCollapsed?'':'none';
+  const exp=header.querySelector('.asana-sec-expand,.mon-gh-bar+.mon-gh-name+.mon-gh-count+span,span[style*="font-size:10px"]');
+}
+
+/* ──────────────────────────────────────────
+   CLICKUP SPACE SWITCHER
+   ────────────────────────────────────────── */
+function setCuSpace(i,el){
+  document.querySelectorAll('.cu-space').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  const names=['📊 Business Impact Analysis','🛡️ BCP Development & Testing','⚖️ Regulatory Change Mgmt.'];
+  const titleEl=document.getElementById('cu-space-title');
+  if(titleEl) titleEl.textContent=names[i];
+}
+
+/* ──────────────────────────────────────────
+   PANEL SWITCHER
+   ────────────────────────────────────────── */
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tool-btn,.overview-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  const btn=document.getElementById('btn-'+id);
+  if(btn) btn.classList.add('active');
+  closeDetail();
+}
+
+/* ──────────────────────────────────────────
+   INIT
+   ────────────────────────────────────────── */
+renderOverview();
+renderAsana();
+renderMonday();
+renderTrello();
+renderJira();
+renderClickup();
+</script>
+</body>
+</html>
